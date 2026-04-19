@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaimin Kadiwal // VLSI Engineer</title>
+  <meta name="description" content="Jaimin Kadiwal — VLSI Design & Research. Portfolio as a 5-stage processor pipeline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     BOOT SEQUENCE OVERLAY
+     Plays on first visit. localStorage flag skips it next time.
+     ============================================================ -->
+<div id="boot" class="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <div class="boot__corner boot__corner--tl">KADIWAL_SOC · REV 1.0</div>
+    <div class="boot__corner boot__corner--tr">POWER-ON SELF-TEST</div>
+    <div class="boot__corner boot__corner--bl">© 2025 · FABLESS</div>
+    <div class="boot__corner boot__corner--br">NODE: 3nm</div>
+
+    <div class="boot__stage" id="bootStage">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="boot__log" id="bootLog" aria-live="polite"></div>
+
+    <button class="boot__skip" id="bootSkip" type="button">SKIP BOOT →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     HEAD-UP DISPLAY (persistent)
+     ============================================================ -->
+<header class="hud" id="hud">
+  <div class="hud__id">
+    <span class="hud__led" aria-hidden="true"></span>
+    <span class="hud__name">JAIMIN_KADIWAL</span><span class="hud__ext">.core</span>
+  </div>
+
+  <nav class="hud__pipeline" aria-label="Pipeline stages">
+    <a href="#if"  class="pstage is-active" data-stage="IF"><span class="pstage__num">1</span><span class="pstage__abbr">IF</span><span class="pstage__name">Fetch</span></a>
+    <span class="pstage__bus" aria-hidden="true"></span>
+    <a href="#id"  class="pstage" data-stage="ID"><span class="pstage__num">2</span><span class="pstage__abbr">ID</span><span class="pstage__name">Decode</span></a>
+    <span class="pstage__bus" aria-hidden="true"></span>
+    <a href="#ex"  class="pstage" data-stage="EX"><span class="pstage__num">3</span><span class="pstage__abbr">EX</span><span class="pstage__name">Execute</span></a>
+    <span class="pstage__bus" aria-hidden="true"></span>
+    <a href="#mem" class="pstage" data-stage="MEM"><span class="pstage__num">4</span><span class="pstage__abbr">MEM</span><span class="pstage__name">Memory</span></a>
+    <span class="pstage__bus" aria-hidden="true"></span>
+    <a href="#wb"  class="pstage" data-stage="WB"><span class="pstage__num">5</span><span class="pstage__abbr">WB</span><span class="pstage__name">Writeback</span></a>
+  </nav>
+
+  <div class="hud__telemetry">
+    <span class="telem"><span class="telem__k">CLK</span><span class="telem__v" id="telemClk">3.14 GHz</span></span>
+    <span class="telem"><span class="telem__k">VDD</span><span class="telem__v">1.20 V</span></span>
+    <span class="telem"><span class="telem__k">T°</span><span class="telem__v" id="telemTemp">42</span></span>
+  </div>
+</header>
+
+<!-- ============================================================
+     STAGE 1 — IF (INSTRUCTION FETCH) — PROFILE
+     ============================================================ -->
+<section id="if" class="stage stage--if" data-stage="IF">
+  <div class="stage__gutter">
+    <div class="stage__tag">STAGE 01 / IF</div>
+    <div class="stage__pc">PC := 0x0000_0000</div>
+  </div>
+
+  <div class="stage__body">
+    <div class="if__meta">
+      <span class="if__metaline">INSTRUCTION_FETCH &nbsp;·&nbsp; FROM BOOT_ROM[0x00]</span>
+      <span class="if__metaline if__metaline--dim">OPCODE: 0xB10E_F175 &nbsp;·&nbsp; CYCLES: 1</span>
+    </div>
+
+    <h1 class="if__title">
+      <span class="if__given" id="nameGiven">JAIMIN</span>
+      <span class="if__surname" id="nameSurname">KADIWAL</span>
+    </h1>
+
+    <p class="if__tagline">
+      <span class="mono">&gt;</span> VLSI design &amp; research engineer.
+      <br />
+      Building <em>mixed-signal silicon</em>, radiation-hardened memories, and the odd web portfolio.
+    </p>
+
+    <!-- Schematic illustration: ROM → IF register -->
+    <svg class="if__schem" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/>
+        </marker>
+      </defs>
+      <!-- ROM block -->
+      <g class="schem-block">
+        <rect x="30" y="60" width="170" height="80" rx="2"/>
+        <text x="115" y="92" text-anchor="middle" class="schem-label">BOOT_ROM</text>
+        <text x="115" y="114" text-anchor="middle" class="schem-sub">0x0000_0000</text>
+        <line x1="50" y1="125" x2="180" y2="125" class="schem-tick"/>
+      </g>
+      <!-- Bus with animated pulse -->
+      <line x1="200" y1="100" x2="440" y2="100" class="schem-bus" marker-end="url(#arrow)"/>
+      <text x="320" y="88" text-anchor="middle" class="schem-buslabel">INSTR[31:0]</text>
+      <circle r="5" class="schem-pulse">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path="M 200 100 L 440 100"/>
+      </circle>
+      <!-- IF register block -->
+      <g class="schem-block schem-block--active">
+        <rect x="440" y="60" width="170" height="80" rx="2"/>
+        <text x="525" y="92" text-anchor="middle" class="schem-label">IR_REG</text>
+        <text x="525" y="114" text-anchor="middle" class="schem-sub">loaded_with(self)</text>
+      </g>
+    </svg>
+
+    <div class="if__hint">
+      <span class="mono">scroll ↓</span> to decode
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 2 — ID (INSTRUCTION DECODE) — ABOUT + SKILLS
+     ============================================================ -->
+<section id="id" class="stage stage--id" data-stage="ID">
+  <div class="stage__gutter">
+    <div class="stage__tag">STAGE 02 / ID</div>
+    <div class="stage__pc">DECODE: extract_operands(self)</div>
+  </div>
+
+  <div class="stage__body id__body">
+    <h2 class="section__title">
+      <span class="section__num">02 //</span> INSTRUCTION DECODE
+      <span class="section__sub">parsing the operand</span>
+    </h2>
+
+    <div class="id__bio">
+      <p>
+        Final-year <strong>B.Tech (ICT)</strong> at PDEU, incoming graduate student at
+        <strong>Johns Hopkins University</strong>. Interests sit where analog circuits,
+        memory architecture, and physics of the very small all meet.
+      </p>
+      <p>
+        Spent a summer at <strong>NIT Rourkela</strong> designing radiation-hardened SRAM
+        cells — a process that taught me to respect soft errors, process variation, and
+        the humble transistor. Outside silicon: competitive programming on
+        <a class="link" href="https://codeforces.com/profile/noxxe" target="_blank" rel="noopener">Codeforces</a>,
+        and running the design wing of my university's technical committee.
+      </p>
+    </div>
+
+    <!-- Instruction word decoding -->
+    <div class="id__iword" role="table" aria-label="Instruction word decoded into skill fields">
+      <div class="id__iword-header">INSTR[31:0] — DECODED FIELDS</div>
+      <div class="id__iword-row">
+        <div class="iword-field" style="--span:6">
+          <div class="iword-bits">[31:26]</div>
+          <div class="iword-name">OPCODE</div>
+          <div class="iword-val">HDL</div>
+          <div class="iword-list">Verilog</div>
+        </div>
+        <div class="iword-field" style="--span:5">
+          <div class="iword-bits">[25:21]</div>
+          <div class="iword-name">RS</div>
+          <div class="iword-val">LANGUAGES</div>
+          <div class="iword-list">C / C++ / Python / JS / SQL / PHP</div>
+        </div>
+        <div class="iword-field" style="--span:5">
+          <div class="iword-bits">[20:16]</div>
+          <div class="iword-name">RT</div>
+          <div class="iword-val">EDA TOOLS</div>
+          <div class="iword-list">Tanner-EDA · LT-Spice · Micro-Cap · Proteus · Ansys</div>
+        </div>
+        <div class="iword-field" style="--span:5">
+          <div class="iword-bits">[15:11]</div>
+          <div class="iword-name">RD</div>
+          <div class="iword-val">DIGITAL</div>
+          <div class="iword-list">Logisim · RTL · 8085 architecture</div>
+        </div>
+        <div class="iword-field" style="--span:5">
+          <div class="iword-bits">[10:6]</div>
+          <div class="iword-name">SHAMT</div>
+          <div class="iword-val">WEB</div>
+          <div class="iword-list">HTML / CSS / PHP / MySQL</div>
+        </div>
+        <div class="iword-field" style="--span:6">
+          <div class="iword-bits">[5:0]</div>
+          <div class="iword-name">FUNCT</div>
+          <div class="iword-val">DESIGN</div>
+          <div class="iword-list">Photoshop · Canva · graphic direction</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="id__edu">
+      <div class="id__edu-title">REGISTER FILE / EDUCATION</div>
+      <div class="id__edu-grid">
+        <article class="edu-card edu-card--current">
+          <div class="edu-card__addr">R0 · CURRENT</div>
+          <div class="edu-card__inst">Johns Hopkins University</div>
+          <div class="edu-card__deg">M.S.E. · Electrical &amp; Computer Engineering</div>
+          <div class="edu-card__when">2025 — 2027 &nbsp;·&nbsp; Baltimore, MD</div>
+          <div class="edu-card__note">[EDIT: update degree/dates in index.html if different]</div>
+        </article>
+        <article class="edu-card">
+          <div class="edu-card__addr">R1 · COMMITTED</div>
+          <div class="edu-card__inst">Pandit Deendayal Energy University</div>
+          <div class="edu-card__deg">B.Tech · Information &amp; Communication Technology</div>
+          <div class="edu-card__when">2021 — 2025 &nbsp;·&nbsp; Gandhinagar, IN</div>
+          <div class="edu-card__note">CGPA 9.8 / 10</div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 3 — EX (EXECUTE) — PROJECTS
+     ============================================================ -->
+<section id="ex" class="stage stage--ex" data-stage="EX">
+  <div class="stage__gutter">
+    <div class="stage__tag">STAGE 03 / EX</div>
+    <div class="stage__pc">EXEC: dispatch_to_functional_units()</div>
+  </div>
+
+  <div class="stage__body">
+    <h2 class="section__title">
+      <span class="section__num">03 //</span> EXECUTE
+      <span class="section__sub">projects dispatched to functional units</span>
+    </h2>
+
+    <div class="ex__grid">
+
+      <!-- Project 1 -->
+      <article class="proj">
+        <header class="proj__head">
+          <div class="proj__unit">ALU_0 · ANALOG</div>
+          <div class="proj__cycles">RUNTIME: 3 MONTHS</div>
+        </header>
+        <h3 class="proj__title">Radiation-Hardened SRAM Cell</h3>
+        <div class="proj__sub">NIT Rourkela · 2024</div>
+        <ul class="proj__bullets">
+          <li>Analysed existing rad-hard topologies (DICE, Quatro, NASA-13T) and contributed to the <strong>HP13T</strong> cell — a novel 13-transistor design targeting high SEU tolerance.</li>
+          <li>Characterised hold SNM, read SNM, write margin, and access time across process corners.</li>
+          <li>Verified soft-error resilience via charge-injection simulations.</li>
+        </ul>
+        <div class="proj__tags">
+          <span>Tanner-EDA</span><span>LT-Spice</span><span>Origin-Pro</span><span>CMOS</span>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="proj">
+        <header class="proj__head">
+          <div class="proj__unit">ALU_1 · DIGITAL</div>
+          <div class="proj__cycles">RUNTIME: 2 MONTHS</div>
+        </header>
+        <h3 class="proj__title">Intel 8085 Microprocessor Clone</h3>
+        <div class="proj__sub">Computer Organization · Course Project</div>
+        <ul class="proj__bullets">
+          <li>Implemented a functional 8085 from the ground up — bus architecture, data memory, ALU, and the full register set (PC, AR, IR, SC).</li>
+          <li>Executed representative instruction sequences end-to-end in Logisim simulation.</li>
+          <li>Grounded classroom theory in an artifact you could actually run.</li>
+        </ul>
+        <div class="proj__tags">
+          <span>Logisim</span><span>Computer Arch.</span><span>RTL logic</span>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="proj">
+        <header class="proj__head">
+          <div class="proj__unit">FPU_0 · SOFTWARE</div>
+          <div class="proj__cycles">RUNTIME: ONGOING</div>
+        </header>
+        <h3 class="proj__title">Tourist ↔ Student-Guide Platform</h3>
+        <div class="proj__sub">Full-stack web application</div>
+        <ul class="proj__bullets">
+          <li>Web platform matching student-guides with tourists, dissolving language barriers in regional tourism.</li>
+          <li>Registration &amp; matching flows, profile management, and booking handled server-side.</li>
+          <li>Born from watching relatives struggle to navigate unfamiliar Indian cities.</li>
+        </ul>
+        <div class="proj__tags">
+          <span>PHP</span><span>MySQL</span><span>HTML/CSS</span><span>JavaScript</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 4 — MEM (MEMORY ACCESS) — EXPERIENCE
+     ============================================================ -->
+<section id="mem" class="stage stage--mem" data-stage="MEM">
+  <div class="stage__gutter">
+    <div class="stage__tag">STAGE 04 / MEM</div>
+    <div class="stage__pc">LOAD: prior_experience[]</div>
+  </div>
+
+  <div class="stage__body">
+    <h2 class="section__title">
+      <span class="section__num">04 //</span> MEMORY ACCESS
+      <span class="section__sub">experience loaded from history SRAM</span>
+    </h2>
+
+    <div class="mem__hierarchy">
+
+      <article class="mem__row mem__row--l1">
+        <div class="mem__level">
+          <div class="mem__level-name">L1</div>
+          <div class="mem__level-lat">1 cycle</div>
+        </div>
+        <div class="mem__cell">
+          <header class="mem__cell-head">
+            <div class="mem__addr">0xFFFF_0100</div>
+            <div class="mem__when">MAY 2024 — JUL 2024</div>
+          </header>
+          <h3 class="mem__role">Research Intern · VLSI</h3>
+          <div class="mem__org">NIT Rourkela &nbsp;/&nbsp; Rourkela, Odisha</div>
+          <ul class="mem__bullets">
+            <li>Researched radiation-hardened SRAM cells; co-developed the HP13T topology.</li>
+            <li>Simulated CMOS cells under transient-fault injection; benchmarked SEU robustness across several architectures.</li>
+            <li>Presented findings in a written technical report reviewed by the host lab.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="mem__row mem__row--l2">
+        <div class="mem__level">
+          <div class="mem__level-name">L2</div>
+          <div class="mem__level-lat">~10 cycles</div>
+        </div>
+        <div class="mem__cell">
+          <header class="mem__cell-head">
+            <div class="mem__addr">0xFFFF_0080</div>
+            <div class="mem__when">2023 — PRESENT</div>
+          </header>
+          <h3 class="mem__role">Core Committee · Competitive Programming</h3>
+          <div class="mem__org">Encode · Coding Club, PDEU</div>
+          <ul class="mem__bullets">
+            <li>Led weekly contest reviews across Codeforces, CodeChef, AtCoder.</li>
+            <li>Ran workshops and bootcamps on data structures and algorithmic problem-solving.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="mem__row mem__row--l3">
+        <div class="mem__level">
+          <div class="mem__level-name">L3</div>
+          <div class="mem__level-lat">~40 cycles</div>
+        </div>
+        <div class="mem__cell">
+          <header class="mem__cell-head">
+            <div class="mem__addr">0xFFFF_0040</div>
+            <div class="mem__when">2022 — PRESENT</div>
+          </header>
+          <h3 class="mem__role">Graphic Design Head</h3>
+          <div class="mem__org">Science &amp; Technical Committee, PDEU</div>
+          <ul class="mem__bullets">
+            <li>Led the university design team; supervised creative direction across campaigns and events.</li>
+            <li>Partnered with marketing, communications and event teams to align visuals with organisational goals.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="mem__row mem__row--dram">
+        <div class="mem__level">
+          <div class="mem__level-name">DRAM</div>
+          <div class="mem__level-lat">~200 cycles</div>
+        </div>
+        <div class="mem__cell">
+          <header class="mem__cell-head">
+            <div class="mem__addr">0xFFFF_0000</div>
+            <div class="mem__when">JUL 2022</div>
+          </header>
+          <h3 class="mem__role">Volunteer · Data &amp; Field Research</h3>
+          <div class="mem__org">Prayatna Charitable Trust · Ahmedabad</div>
+          <ul class="mem__bullets">
+            <li>Collected and analysed rural-area data mapping energy consumption patterns and related indicators.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 5 — WB (WRITEBACK) — CONTACT
+     ============================================================ -->
+<section id="wb" class="stage stage--wb" data-stage="WB">
+  <div class="stage__gutter">
+    <div class="stage__tag">STAGE 05 / WB</div>
+    <div class="stage__pc">WRITEBACK: → world[]</div>
+  </div>
+
+  <div class="stage__body">
+    <h2 class="section__title">
+      <span class="section__num">05 //</span> WRITEBACK
+      <span class="section__sub">result committed to the I/O ring</span>
+    </h2>
+
+    <p class="wb__lede">
+      Output ports open. Say hello — I answer every wire that isn't floating.
+    </p>
+
+    <!-- I/O Pad Ring -->
+    <div class="wb__ring">
+      <svg class="wb__chip" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Die outline -->
+        <rect x="140" y="140" width="240" height="240" class="chip-die"/>
+        <text x="260" y="250" text-anchor="middle" class="chip-label">KADIWAL</text>
+        <text x="260" y="278" text-anchor="middle" class="chip-sublabel">_SoC</text>
+        <text x="260" y="310" text-anchor="middle" class="chip-rev">REV 1.0 · 2026</text>
+        <!-- Pad ring (top) -->
+        <g class="chip-pads">
+          <rect x="180" y="110" width="30" height="18"/>
+          <rect x="245" y="110" width="30" height="18"/>
+          <rect x="310" y="110" width="30" height="18"/>
+          <!-- right -->
+          <rect x="392" y="180" width="18" height="30"/>
+          <rect x="392" y="245" width="18" height="30"/>
+          <rect x="392" y="310" width="18" height="30"/>
+          <!-- bottom -->
+          <rect x="180" y="392" width="30" height="18"/>
+          <rect x="245" y="392" width="30" height="18"/>
+          <rect x="310" y="392" width="30" height="18"/>
+          <!-- left -->
+          <rect x="110" y="180" width="18" height="30"/>
+          <rect x="110" y="245" width="18" height="30"/>
+          <rect x="110" y="310" width="18" height="30"/>
+        </g>
+        <!-- Bondwires -->
+        <line x1="195" y1="110" x2="130" y2="40"  class="chip-wire"/>
+        <line x1="260" y1="110" x2="260" y2="30"  class="chip-wire"/>
+        <line x1="325" y1="110" x2="390" y2="40"  class="chip-wire"/>
+        <line x1="410" y1="260" x2="490" y2="260" class="chip-wire"/>
+        <line x1="260" y1="410" x2="260" y2="490" class="chip-wire"/>
+        <line x1="110" y1="260" x2="30"  y2="260" class="chip-wire"/>
+      </svg>
+
+      <ul class="wb__pads">
+        <li class="pad">
+          <span class="pad__id">PAD_01 · OUT</span>
+          <a class="pad__val" href="mailto:jjaimin9@gmail.com">jjaimin9@gmail.com</a>
+          <span class="pad__lbl">EMAIL</span>
+        </li>
+        <li class="pad">
+          <span class="pad__id">PAD_02 · OUT</span>
+          <a class="pad__val" href="https://linkedin.com/in/jaiminkadiwal" target="_blank" rel="noopener">linkedin.com/in/jaiminkadiwal</a>
+          <span class="pad__lbl">LINKEDIN</span>
+        </li>
+        <li class="pad">
+          <span class="pad__id">PAD_03 · OUT</span>
+          <a class="pad__val" href="https://codeforces.com/profile/noxxe" target="_blank" rel="noopener">codeforces.com/noxxe</a>
+          <span class="pad__lbl">CODEFORCES · @noxxe</span>
+        </li>
+        <li class="pad">
+          <span class="pad__id">PAD_04 · OUT</span>
+          <a class="pad__val" href="tel:+919725855921">+91 97258 55921</a>
+          <span class="pad__lbl">PHONE</span>
+        </li>
+      </ul>
+    </div>
+
+    <footer class="wb__foot">
+      <div class="wb__foot-line">// END OF PIPELINE · RESULT WRITTEN TO REGISTER FILE</div>
+      <div class="wb__foot-sign">Designed &amp; fabricated by Jaimin Kadiwal · <span class="mono">HDL: HTML/CSS/JS</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- Floating clock pulse indicator -->
+<div class="clock-pulse" aria-hidden="true">
+  <span class="clock-pulse__dot"></span>
+  <span class="clock-pulse__label">CLK</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
